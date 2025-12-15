@@ -60,12 +60,11 @@ app.use((req, res, next) => {
   // Other ports are firewalled. Default to 5000 if not specified.
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
-  const port = parseInt(process.env.PORT || '5000', 10);
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
-    log(`serving on port ${port}`);
-  });
+  // Determine port and host for running the server.
+// Prefer environment variable PORT when provided (hosting platforms).
+// For local development, default to 3000. Use 127.0.0.1 as host to avoid OS-specific binding issues.
+const portEnv = process.env.PORT;
+const port = portEnv ? Number(portEnv) : 3000;
+const host = process.env.HOST || "127.0.0.1";
+server.listen({ port, host }, () => { log(`serving on port ${port}`); });
 })();
